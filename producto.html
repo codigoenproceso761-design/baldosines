@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Producto - Baldosines y Tuberías La Palma</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-gray-50 text-gray-900">
+    <header class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16 md:h-20">
+                <div class="flex items-center gap-2">
+                    <a href="index.html" class="flex items-center gap-2">
+                        <img src="Logo_Baldosines.jpg" alt="Baldosines y Tuberías La Palma" class="h-10 w-10 object-cover rounded">
+                        <div class="hidden sm:block">
+                            <h1 class="font-bold text-sm md:text-lg text-gray-800">Baldosines La Palma</h1>
+                        </div>
+                    </a>
+                </div>
+                <nav class="hidden md:flex items-center gap-8">
+                    <a href="index.html" class="text-gray-700 hover:text-orange-500 font-medium transition">Inicio</a>
+                    <a href="catalogo.html" class="text-gray-700 hover:text-orange-500 font-medium transition">Catálogo</a>
+                    <a href="contacto.html" class="text-gray-700 hover:text-orange-500 font-medium transition">Contacto</a>
+                </nav>
+                <div class="flex items-center gap-4">
+                    <a href="https://wa.me/573005551234" target="_blank" class="inline-block cta-primary text-white font-bold py-2 px-4 rounded-lg transition">Cotizar Ahora</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="py-12">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 bg-white rounded-xl shadow-md p-6">
+            <div id="product-content" class="space-y-6">
+                <!-- Contenido generado por script -->
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-gray-950 text-gray-400 py-8 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto text-center text-sm">
+            <p>&copy; 2024 Baldosines y Tuberías La Palma. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/573005551234" target="_blank" class="fixed bottom-6 right-6 bg-green-500 hover:bg-green-600 text-white p-4 rounded-full shadow-lg z-50 flex items-center justify-center whatsapp-fab" aria-label="WhatsApp">
+        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M20.52 3.48A11.92 11.92 0 0012 0C5.37 0 .03 5.34.03 12c0 2.11.55 4.17 1.6 5.98L0 24l6.23-1.59A11.92 11.92 0 0012 24c6.63 0 11.97-5.34 11.97-12 0-3.2-1.26-6.2-3.45-8.52zM12 21.6c-1.75 0-3.46-.48-4.95-1.38l-.35-.21-3.7.94.99-3.6-.22-.37A9.6 9.6 0 012.4 12C2.4 6.5 6.5 2.4 12 2.4S21.6 6.5 21.6 12 17.5 21.6 12 21.6z"/></svg>
+    </a>
+
+    <script src="products.js"></script>
+    <script>
+        // Mostrar producto según ?id=
+        function getQueryParam(name) {
+            const params = new URLSearchParams(location.search);
+            return params.get(name);
+        }
+
+        function renderProductPage(product) {
+            const container = document.getElementById('product-content');
+            if (!product) {
+                container.innerHTML = '<p class="text-center text-gray-600">Producto no encontrado.</p>';
+                return;
+            }
+
+            container.innerHTML = `
+                <div class="grid md:grid-cols-3 gap-6 items-start">
+                    <div class="md:col-span-1 bg-gradient-to-br from-blue-100 to-blue-50 rounded-lg p-6 flex items-center justify-center text-6xl">${product.icon}</div>
+                    <div class="md:col-span-2">
+                        <h1 class="text-2xl font-bold mb-2">${product.name}</h1>
+                        <p class="text-gray-600 mb-4">${product.fullDescription}</p>
+                        <p class="text-3xl font-bold text-orange-600 mb-4">${product.price}</p>
+                        <ul class="list-disc list-inside text-gray-900 mb-6">${product.specs.map(s => `<li>${s}</li>`).join('')}</ul>
+                        <div class="flex gap-3">
+                            <a href="https://wa.me/573005551234?text=${encodeURIComponent('Hola, me interesa el producto: ' + product.name)}" target="_blank" class="bg-green-600 hover:bg-green-700 text-white font-bold py-3 px-6 rounded-lg">Contactar por WhatsApp</a>
+                            <a href="catalogo.html" class="bg-gray-200 hover:bg-gray-300 text-gray-900 font-bold py-3 px-6 rounded-lg">Volver al Catálogo</a>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const id = parseInt(getQueryParam('id')) || null;
+            const product = products.find(p => p.id === id);
+            renderProductPage(product);
+        });
+    </script>
+</body>
+</html>

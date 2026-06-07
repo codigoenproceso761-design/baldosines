@@ -1,0 +1,205 @@
+/* ANIMACIONES */
+
+/* Identidad visual: variables de marca y tipografía */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+:root {
+    --brand: #d35400; /* color naranja principal */
+    --brand-dark: #b84300;
+    --accent: #0b72b9; /* acento azul para contrastes */
+    --muted: #6b7280;
+    --surface: #ffffff;
+    --bg: #f8fafc;
+}
+
+html, body {
+    font-family: 'Poppins', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    background-color: var(--bg);
+    color: #0f172a;
+}
+
+/* Cabecera */
+.header-brand-name {
+    color: #0f172a;
+}
+
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInRight {
+    from {
+        opacity: 0;
+        transform: translateX(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes scaleIn {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+.animate-fadeInUp {
+    animation: fadeInUp 0.6s ease-out forwards;
+    opacity: 0;
+}
+
+.animate-fadeInRight {
+    animation: fadeInRight 0.6s ease-out forwards;
+    opacity: 0;
+}
+
+.animate-scaleIn {
+    animation: scaleIn 0.3s ease-out;
+}
+
+.animate-pulse {
+    animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* PRODUCT CARDS */
+
+.product-card {
+    transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.product-card:hover {
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+}
+
+.product-card img {
+    transition: transform 0.3s ease-out;
+}
+
+.product-card:hover img {
+    transform: scale(1.05);
+}
+
+/* FILTER BUTTONS */
+
+.filter-btn {
+    transition: all 0.3s ease-out;
+}
+
+.filter-btn.active {
+    background-color: var(--brand);
+    color: white;
+    box-shadow: 0 6px 18px rgba(211, 84, 0, 0.22);
+}
+
+/* SMOOTH SCROLLING */
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+    .product-card {
+        transform: translateY(0) !important;
+    }
+}
+
+/* UTILITIES */
+
+.glass-effect {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* GRADIENT TEXT */
+
+.gradient-text {
+    background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* BUTTON STYLES */
+
+button {
+    cursor: pointer;
+}
+
+button:active {
+    transform: scale(0.98);
+}
+
+/* Estilos específicos de marca */
+.bg-brand {
+    background-color: var(--brand) !important;
+}
+
+.text-brand {
+    color: var(--brand) !important;
+}
+
+/* Featured product */
+.product-card.featured {
+    transform: translateY(-4px);
+    box-shadow: 0 30px 60px rgba(15, 23, 42, 0.12);
+}
+
+.product-card.featured .p-5 {
+    padding: 1.5rem;
+}
+
+.product-card.featured h3 {
+    font-size: 1.25rem;
+}
+
+.product-card.featured .text-2xl {
+    font-size: 1.75rem;
+}
+
+/* CTA primary */
+.cta-primary {
+    background: linear-gradient(90deg, var(--brand), var(--brand-dark));
+    color: white;
+    box-shadow: 0 8px 24px rgba(211, 84, 0, 0.18);
+}
+
+/* Usar color de marca para precios dentro de tarjetas */
+.product-card .text-orange-600 {
+    color: var(--brand) !important;
+}
+
+/* Floating WhatsApp */
+.whatsapp-fab {
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+.whatsapp-fab:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(2,6,23,0.2); }
+
+/* Links */
+a:hover { text-decoration: none; }
+
